@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Địa Danh Miền Nam - Nhóm 6</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+           background-image: url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            padding-top: 80px;
+            color: #333;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .search-container { flex: 1; display: flex; justify-content: center; margin: 0 20px; }
+        .search-box {
+            display: flex; align-items: center;
+            width: 100%; max-width: 400px;
+            height: 38px; border: 1px solid #dfe1e5;
+            border-radius: 20px; padding: 0 15px;
+            transition: 0.3s; background: #fff;
+        }
+        .search-box:hover { box-shadow: 0 1px 6px rgba(32,33,36,0.28); }
+        .search-input { border: none; outline: none; width: 100%; margin-left: 8px; font-size: 14px; }
+        .search-icon svg { width: 18px; fill: #9aa0a6; }
+        
+        .hamburger-menu { cursor: pointer; padding: 10px; }
+        .hamburger-menu span { display: block; width: 25px; height: 3px; background: #333; margin: 5px 0; border-radius: 2px; }
+        
+        .dropdown-content {
+            display: none; position: absolute; right: 20px; top: 60px;
+            background: white; min-width: 200px; border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden;
+        }
+        .dropdown-content a { color: #333; padding: 12px 20px; text-decoration: none; display: block; transition: 0.3s; }
+        .dropdown-content a:hover { background: #f8f9fa; color: var(--accent-color); }
+        .show { display: block; }
+
+
+        header {
+            text-align: center; color: white; margin-bottom: 40px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .place-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .place-card img { width: 100%; height: 200px; object-fit: cover; }
+        .place-card h3 { padding: 15px; margin: 0; text-align: center; color: var(--primary-color); }
+        .detail-page {
+            display: none;
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .detail-page img { width: 100%; border-radius: 15px; margin: 20px 0; }
+        .wiki-link {
+            display: inline-block; padding: 10px 20px;
+            background: var(--accent-color); color: white;
+            text-decoration: none; border-radius: 5px; margin-top: 20px;
+        }
+
+        footer { text-align: center; color: white; padding: 40px; margin-top: 50px; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                  <a href="https://vi.wikipedia.org/wiki/Trang_Ch%C3%ADnh" target="_blank">
+                    <img src="https://vi.wikipedia.org/static/images/icons/wikipedia.png" height="30" alt="Logo">
+                    <img src="https://vi.wikipedia.org/static/images/mobile/copyright/wikipedia-wordmark-en.svg" height="30" alt="Logo">
+                </a>
+            </div>
+
+            <form action="https://vi.wikipedia.org/wiki/Special:Search" method="GET" class="search-container">
+                <div class="search-box">
+                    <div class="search-icon">
+                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                    </div>
+                    <input type="text" name="search" class="search-input" placeholder="Tìm trên Wikipedia...">
+                </div>
+            </form>
+
+            <div class="nav-right">
+                <div class="hamburger-menu" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="javascript:void(0)" onclick="showHome()">🏠 Trang chủ</a>
+                    <a href="#">🔔 Thông báo</a>
+                    <a href="#">👤 Tài khoản</a>
+                    <hr style="border:0; border-top:1px solid #eee; margin:0;">
+                    <a href="https://www.google.com/maps" target="_blank">📍 Bản đồ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home-content">
+        <header>
+            <h1>Địa danh Miền Nam</h1>
+            <p>Khám phá vẻ đẹp bất tận của vùng đất phương Nam</p>
+        </header>
+
+        <main class="main-grid">
+            <div class="place-card" onclick="showDetail('dinh-doc-lap')">
+                <img src="https://poliva.vn/wp-content/uploads/2019/07/dinh-doc-lap2-2.jpg" alt="Dinh Độc Lập">
+                <h3>1. Dinh Độc Lập</h3>
+            </div>
+            <div class="place-card" onclick="showDetail('cat-tien')">
+                <img src="https://vcdn1-dulich.vnecdn.net/2024/08/06/CT-8620-1722936588.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=99voZV8ZwUhzpuyPS6cP5g" alt="Cát Tiên">
+                <h3>2. Vườn Quốc Gia Cát Tiên</h3>
+            </div>
+            <div class="place-card" onclick="showDetail('nui-ba-den')">
+                <img src="https://images2.thanhnien.vn/528068263637045248/2023/11/17/toan-canh-dinh-17001962562891159500231.jpg" alt="Núi Bà Đen">
+                <h3>3. Núi Bà Đen</h3>
+            </div>
+            
+            <div class="place-card" onclick="showDetail('phu-quoc')">
+                <img src="https://statics.vinpearl.com/dien-tich-dao-phu-quoc-1_1682349924.jpeg" alt="Phú Quốc">
+                <h3>4. Đảo Phú Quốc</h3>
+            </div>
+            <div class="place-card" onclick="showDetail('tram-chim')">
+                <img src="https://vcdn1-dulich.vnecdn.net/2022/04/14/Phu-Quoc-1-1649923838.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=hOa6B5eXG9j_j7uEaP5U9g" alt="Phú Quốc">
+                <h3>5. Vườn Quốc Gia Tràm Chim</h3>
+            </div>
+            <div class="place-card" onclick="showDetail('tram-chim')">
+                <img src="https://vcdn1-dulich.vnecdn.net/2024/08/06/CT-8620-1722936588.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=99voZV8ZwUhzpuyPS6cP5g" alt="Phú Quốc">
+                <h3>6. Đảo Phú Quốc</h3>
+            </div>
+        </main>
+    </div>
+
+    <div id="dinh-doc-lap" class="detail-page">
+        <h2>Dinh Độc Lập</h2>
+        <p><b>Vị trí:</b> Quận 1, TP. Hồ Chí Minh.</p>
+        <img src="https://poliva.vn/wp-content/uploads/2019/07/dinh-doc-lap2-2.jpg">
+        <p>Di tích lịch sử đặc biệt cấp quốc gia, nơi ghi dấu ngày giải phóng miền Nam thống nhất đất nước.</p>
+        <a class="wiki-link" href="https://vi.wikipedia.org/wiki/Dinh_%C4%90%E1%BB%99c_L%E1%BA%ADp" target="_blank">Xem chi tiết tại Wikipedia</a>
+        <br><br><button onclick="showHome()">⬅ Quay lại</button>
+    </div>
+
+    <div id="cat-tien" class="detail-page">
+        <h2>Vườn Quốc Gia Cát Tiên</h2>
+        <p><b>Vị trí:</b> Đồng Nai, Lâm Đồng, Bình Phước.</p>
+        <img src="https://vcdn1-dulich.vnecdn.net/2024/08/06/CT-8620-1722936588.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=99voZV8ZwUhzpuyPS6cP5g">
+        <p>Một trong những khu dự trữ sinh quyển thế giới lớn nhất tại Việt Nam.</p>
+        <a class="wiki-link" href="https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn_qu%E1%BB%91 gia_C%C3%A1t_Ti%C3%AAn" target="_blank">Xem chi tiết tại Wikipedia</a>
+        <br><br><button onclick="showHome()">⬅ Quay lại</button>
+    </div>
+
+    <div id="nui-ba-den" class="detail-page">
+        <h2>Núi Bà Đen</h2>
+        <p><b>Vị trí:</b> Tây Ninh.</p>
+        <img src="https://vcdn1-dulich.vnecdn.net/2025/12/10/595125703-1385735609887228-513-8507-4152-1765365778.jpg">
+        <p>Được mệnh danh là "Nóc nhà Đông Nam Bộ" với hệ thống cáp treo hiện đại và đỉnh núi săn mây tuyệt đẹp.</p>
+        <a class="wiki-link" href="https://vi.wikipedia.org/wiki/N%C3%BAi_B%C3%A0_%C4%90en" target="_blank">Xem trên Wikipedia</a>
+        <br><br><button onclick="showHome()">⬅ Quay lại</button>
+    </div>
+
+    <div id="phu-quoc" class="detail-page">
+        <h2>Đảo Phú Quốc</h2>
+        <p><b>Vị trí:</b> Kiên Giang.</p>
+        <img src="https://vcdn1-dulich.vnecdn.net/2022/04/14/Phu-Quoc-1-1649923838.jpg">
+        <p>Hòn đảo lớn nhất Việt Nam, nổi tiếng với bãi biển đẹp và hải sản tươi ngon.</p>
+        <a class="wiki-link" href="https://vi.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c" target="_blank">Xem trên Wikipedia</a>
+        <br><br><button onclick="showHome()">⬅ Quay lại</button>
+        
+        <div id="tram-chim" class="detail-page">
+        <h2>Đảo Phú Quốc</h2>
+        <p><b>Vị trí:</b> Kiên Giang.</p>
+        <img src="https://vcdn1-dulich.vnecdn.net/2022/04/14/Phu-Quoc-1-1649923838.jpg">
+        <p>Hòn đảo lớn nhất Việt Nam, nổi tiếng với bãi biển đẹp và hải sản tươi ngon.</p>
+        <a class="wiki-link" href="https://vi.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c" target="_blank">Xem trên Wikipedia</a>
+        <br><br><button onclick="showHome()">⬅ Quay lại</button>
+    </div>
+
+    <footer>
+        <p>© 2026 - Sản phẩm thực hành Nhóm 6 - Lớp 12</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+        function showDetail(id) {
+            document.getElementById('home-content').style.display = 'none';
+            let details = document.getElementsByClassName('detail-page');
+            for(let i=0; i<details.length; i++) {
+                details[i].style.display = 'none';
+            }
+            document.getElementById(id).style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        function showHome() {
+            document.getElementById('home-content').style.display = 'block';
+            let details = document.getElementsByClassName('detail-page');
+            for(let i=0; i<details.length; i++) {
+                details[i].style.display = 'none';
+            }
+            document.getElementById("myDropdown").classList.remove("show");
+            window.scrollTo(0, 0);
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.nav-right')) {
+                document.getElementById("myDropdown").classList.remove("show");
+            }
+        }
+    </script>
+</body>
+</html>
